@@ -137,11 +137,11 @@ class Grid_nutrient_balance():
         #self.nrel = self.nrel + (Prec * 1e4 * self.N_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
         #self.prel = self.prel + (Prec * 1e4 * self.P_conc_depo*1e-6 )
 
-        self.nrel[ixm] = self.nrel[ixm] + (Infil[ixm] * 1e4 * self.N_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
-        self.nrel[ixp] = self.nrel[ixp] + (Infil[ixp] * 1e4 * self.N_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
+        self.nrel[ixm] = self.nrel[ixm] + (Infil[ixm] * 1e4 * 1e3 * self.N_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
+        self.nrel[ixp] = self.nrel[ixp] + (Infil[ixp] * 1e4 * 1e3 * self.N_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
         
-        self.prel[ixm] = self.prel[ixm] + (Infil[ixm] * 1e4 * self.P_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
-        self.prel[ixp] = self.prel[ixp] + (Infil[ixp] * 1e4 * self.P_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
+        self.prel[ixm] = self.prel[ixm] + (Infil[ixm] * 1e4 * 1e3 * self.P_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
+        self.prel[ixp] = self.prel[ixp] + (Infil[ixp] * 1e4 * 1e3 * self.P_conc_depo*1e-6 )   #decomposition + deposition kg/ha/month
    
         self.nsto=stand.nutBalance(self.nsto, self.uprate[self.tstep]*self.nUp, self.uprate[self.tstep]*self.nUp_gv, self.nrel)      # kg ha-1
         self.psto=stand.nutBalance(self.psto, self.uprate[self.tstep]*self.pUp, self.uprate[self.tstep]*self.pUp_gv, self.prel)       # kg ha-1

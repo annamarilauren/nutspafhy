@@ -7,6 +7,7 @@ Created on Sun Apr 19 11:12:55 2020
 #import matplotlib.pylab as plt
 import numpy as np
 import pandas as pd
+import calendar
 import datetime
 import os
 import time
@@ -102,7 +103,7 @@ def nsy(iN, iP, pgen, pcpy, pbu, ptop, pnut, psoil, gisdata, clear_cuts, forcing
             draindown = Dm[k,:,:]                                                        # Sum of monthly percolation of water from root zone to down m dt-1
             drainretflow = Dretm[k,:,:]                                                  # Sum of monthly returnflow, vertical upwards [mm dt-1], 
             Q_s = s_run[k,:,:]                                                           # Sum of monthly runoff, [mm dt-1]                     
-            dt = (current_date - datetime.date(current_date.year, current_date.month, 1)).days  # length of time step in days (different lenght in different months)
+            dt = calendar.monthrange(current_date.year, current_date.month)[1]  # length of time step in days (different lenght in different months)
 
             """ Run time step"""
             nutSpafhy.run_timestep(Ta, Pm, Infi, Q_s, TAmr, Wliq, local_s, draindown, drainretflow, dt)        

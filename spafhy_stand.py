@@ -593,8 +593,11 @@ def peatRespiration(GisData, T, imm_n, imm_p, TASmr=10.4, gwl=None, dt=1):
     
    #Computes momentary Heterotrophic CO2 flux as a function of soil temperature and peat bulk density    
     for k in ix.keys():
-        co2[ix[k]] = Rref[ix[k]]*np.exp(B[ix[k]]*(1.0/(T5ref-T50)-1.0/(T-T50)))                       #g m-2 h-1           
-        co2[ix[k]] = co2[ix[k]] *10000. /1000. * 24. * dt                                   # Conversion to kg ha day-1            
+        if T <= T50:
+            co2[ix[k]] = 0.0
+        else:
+            co2[ix[k]] = Rref[ix[k]]*np.exp(B[ix[k]]*(1.0/(T5ref-T50)-1.0/(T-T50)))                       #g m-2 h-1           
+            co2[ix[k]] = co2[ix[k]] *10000. /1000. * 24. * dt                                   # Conversion to kg ha day-1            
 
     #N release
     C_in_OM = 0.55                                                              # C content in OM kg kg-1

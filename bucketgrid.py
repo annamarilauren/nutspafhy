@@ -142,7 +142,7 @@ class BucketGrid(object):
 
         self.WatStoTop = self.MaxStoTop * spara['org_sat']
 
-        self.Wliq_top = self.poros_top *self.WatStoTop / self.MaxStoTop
+        self.Wliq_top = self.Fc_top * self.WatStoTop / self.MaxStoTop
 
         self.Ree = np.minimum(self.Wliq_top / self.rw_top, 1.0) # relative ecaporation rate (-)
 
@@ -292,6 +292,10 @@ class BucketGrid(object):
         tr = np.minimum(tr, self.WatSto - eps)
 
         self.WatSto -= tr
+
+        self.Wliq = self.poros * self.WatSto / self.MaxWatSto
+
+        self.Sat = self.Wliq / self.poros
 
         
 
