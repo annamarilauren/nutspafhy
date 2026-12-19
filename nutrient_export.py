@@ -54,8 +54,10 @@ class Export():
         self.gw_storage = self.poros*(self.soild-self.local_sm[0,:,:])*np.square(float(gisdata['cellsize']))        
         self.nsto = resn['nut']['nsto'][0,:,:]                                 # kg/ha in root zone
         self.psto = resn['nut']['psto'][0,:,:]
-        self.gwN = np.nansum(self.gw_storage*1e3*self.nsto*1e-6)               # kg N
-        self.gwP = np.nansum(self.gw_storage*1e3*self.psto*1e-6)               # kg P
+        self.nconc = resn['nut']['nconc'][0,:,:]                               # mg/l in root zone
+        self.pconc = resn['nut']['pconc'][0,:,:]
+        self.gwN = np.nansum(self.gw_storage*1e3*self.nconc*1e-6)              # kg N
+        self.gwP = np.nansum(self.gw_storage*1e3*self.pconc*1e-6)              # kg P
         print ('    + Initial ground water volume', np.round(np.nansum(self.gw_storage), 1), 'm3')
         print ('    + Initial N content', np.round(self.gwN,0), 'kg')            # kg N
         print ('    + Initial P content', np.round(self.gwP,1), 'kg')           # kg P
@@ -187,16 +189,13 @@ class Export():
         print ('    + Computing transport delay')
         nmonths = cubeshape[0]                                                  # number of time steps (months)
 
-        nmean = np.mean(resn['nut']['ntogw'][0:int(nmonths/2),:,:], axis=0)
-        pmean = np.mean(resn['nut']['ptogw'][0:int(nmonths/2),:,:], axis=0)
-
-        ndelay = np.ones(cubeshape)*nmean                                            # output data cube
-        pdelay = np.ones(cubeshape)*pmean  
+        ndelay = np.zeros(cubeshape)                                            # output data cube
+        pdelay = np.zeros(cubeshape)
         cix = np.where(np.isfinite(self.cmask))                                 # catchment indices, x,y
         narr = np.array(resn['nut']['ntogw'][:,:,:])          # input data
         parr = np.array(resn['nut']['ptogw'][:,:,:]) 
         for m in range(nmonths):
-            rst = np.array((self.residence_time[np.array(self.catchment_ix[0]),np.array(self.catchment_ix[1])]).astype('int32'))
+            rst = np.array((rtime[np.array(self.catchment_ix[0]),np.array(self.catchment_ix[1])]).astype('int32'))
             rst = rst + m                                                       # shifht by time step
             rst[rst > nmonths-1] = nmonths-1                                    # cut locate to the last time step
             ixs = (rst, np.array(self.catchment_ix[0]),np.array(self.catchment_ix[1]))  # output indices, shifted by the residence time
@@ -204,8 +203,8 @@ class Export():
             p_now = parr[m,:,:] * (1.0-Pretention/100.)
             outn = n_now[cix] 
             outp = p_now[cix]                                                  # pick the cells within the catcment
-            ndelay[tuple(ixs)] = np.array(outn)
-            pdelay[tuple(ixs)] = np.array(outp)
+            np.add.at(ndelay, ixs, np.array(outn))
+            np.add.at(pdelay, ixs, np.array(outp))
             
         
         if figs:

@@ -726,7 +726,7 @@ def daily_to_monthly(sp_res, forc, pnut, balance=True):
     #----------Monthly mean values-----------------------
     dsbu = xr.open_dataset(pnut['spafhyfile'],group= 'bu', decode_times=True)
     if balance:
-        Wliq = dsbu['Wliq_top']
+        Wliq = dsbu['Wliq']
         W = xr.DataArray(Wliq, coords={'dtime':dtime, 'dlon':dlon, 'dlat':dlat})
         Wm = W.resample(dtime='1M').mean()                                          #Monthly mean water content m3 m-3
     
@@ -760,7 +760,7 @@ def daily_to_monthly(sp_res, forc, pnut, balance=True):
     Tm = forc['T'].resample('M', convention ='end').mean()                    # Monthly mean air temperature 
     base = 5.0    
     dd = forc['T']-base    
-    dd[dd<base] = 0.0
+    dd[dd<0.0] = 0.0
     ddsm = dd.resample('M', convention='end').sum()
     ddsm = ddsm.cumsum(axis=0)                                              #cumulative temperature sum degree days
     P = forc['Prec'].resample('M', convention ='end').sum()
